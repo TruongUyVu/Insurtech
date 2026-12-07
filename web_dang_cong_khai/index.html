@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOINSURE | Nền Tảng Định Phí & Phân Tích Rủi Ro Bảo Hiểm AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo" onclick="switchTab('tab-analytics')">
+                <div class="logo-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand">AUTOINSURE</span>
+                    <span class="tagline">Nền Tảng Định Phí & Phân Tích Rủi Ro Bảo Hiểm AI</span>
+                </div>
+            </div>
+            
+                        <!-- Enterprise Navigation Bar in Pure Vietnamese -->
+            <nav class="nav-links">
+                <a role="button" class="nav-btn active" data-tab="tab-analytics" href="#tab-analytics" onclick="switchTab('tab-analytics', this)">
+                    <i class="fa-solid fa-chart-line"></i> Phân Tích Phân Cụm
+                </a>
+                <a role="button" class="nav-btn" data-tab="tab-dataset" href="#tab-dataset" onclick="switchTab('tab-dataset', this)">
+                    <i class="fa-solid fa-users-viewfinder"></i> Hồ Sơ Khách Hàng
+                </a>
+                <a role="button" class="nav-btn" data-tab="tab-calculator" href="#tab-calculator" onclick="switchTab('tab-calculator', this)">
+                    <i class="fa-solid fa-calculator"></i> Định Phí Bảo Hiểm
+                </a>
+                <a role="button" class="nav-btn" data-tab="tab-chatbot" href="#tab-chatbot" onclick="switchTab('tab-chatbot', this)">
+                    <i class="fa-solid fa-headset"></i> Trợ Lý AI Hỏi Đáp
+                </a>
+                <a role="button" class="nav-btn" data-tab="tab-ticket" href="#tab-ticket" onclick="switchTab('tab-ticket', this)">
+                    <i class="fa-solid fa-clipboard-check"></i> Quản Lý Bồi Thường
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-btn" class="icon-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối" aria-label="Chuyển đổi giao diện sáng tối">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="mobile-menu-btn" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Mở thực đơn điều hướng">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span class="status-indicator">
+                    <i class="fa-solid fa-circle text-success"></i> Đang Hoạt Động Realtime
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+
+        <!-- ===================================================================
+             1. PHÂN TÍCH PHÂN CỤM RỦI RO (tab-analytics)
+             =================================================================== -->
+        <section id="tab-analytics" class="tab-panel active">
+            <div class="module-banner">
+                <div class="module-title">
+                    <h2><i class="fa-solid fa-chart-line text-primary"></i> Phân Tích Phân Cụm & Rủi Ro Danh Mục Khách Hàng</h2>
+                    <p>Chẩn đoán rủi ro danh mục 1.200 xe bằng K-Means (K = 4) & DBSCAN, khớp đáp án Bài toán 1</p>
+                </div>
+                <div class="hero-slogan-frame">
+                    <div class="slogan-badge-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="slogan-text">Chẩn đoán rủi ro danh mục K-Means & DBSCAN</div>
+                </div>
+            </div>
+
+            <!-- Top Analytics KPI Grid -->
+            <div class="analytics-kpi-grid">
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label">Tổng Danh Mục</div>
+                    <div class="analytics-kpi-val" id="kpi-total-n">1.200</div>
+                    <div class="analytics-kpi-sub">Xe Đã Phân Cụm</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label" style="color: var(--risk-low);">Cụm 0 | Rủi ro Thấp</div>
+                    <div class="analytics-kpi-val" style="color: var(--risk-low);" id="kpi-c0-n">277</div>
+                    <div class="analytics-kpi-sub" id="kpi-c0-p">23.1% Tỷ Trọng Danh Mục</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label" style="color: var(--risk-med);">Cụm 1 | Rủi ro Trung bình thấp</div>
+                    <div class="analytics-kpi-val" style="color: var(--risk-med);" id="kpi-c1-n">363</div>
+                    <div class="analytics-kpi-sub" id="kpi-c1-p">30.3% Tỷ Trọng Danh Mục</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label" style="color: var(--risk-high);">Cụm 2 | Rủi ro Trung bình cao</div>
+                    <div class="analytics-kpi-val" style="color: var(--risk-high);" id="kpi-c2-n">336</div>
+                    <div class="analytics-kpi-sub" id="kpi-c2-p">28.0% Tỷ Trọng Danh Mục</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label" style="color: var(--risk-vhigh);">Cụm 3 | Rủi ro Rất cao</div>
+                    <div class="analytics-kpi-val" style="color: var(--risk-vhigh);" id="kpi-c3-n">224</div>
+                    <div class="analytics-kpi-sub" id="kpi-c3-p">18.7% Tỷ Trọng Danh Mục</div>
+                </div>
+            </div>
+
+            <!-- Evaluated Customer Insights Box -->
+            <div class="minimal-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-user-check text-primary"></i> Chẩn Đoán Hồ Sơ Khách Hàng Hiện Tại</h3>
+                    <p>Tương quan tức thì giữa kết quả tính phí ở Tab 1 và vị trí phân cụm rủi ro danh mục</p>
+                </div>
+                <div class="analytics-kpi-grid" id="module2-current-summary" style="margin-bottom:0;">
+                    <div class="analytics-kpi-card" style="background:var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Bảo Phí Đã Tính</div>
+                        <strong id="module2-current-premium" style="font-size:16px;">Chưa tính</strong>
+                    </div>
+                    <div class="analytics-kpi-card" style="background:var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Xếp Loại Rủi Ro</div>
+                        <strong id="module2-current-cluster" style="font-size:16px;">Chưa có</strong>
+                    </div>
+                    <div class="analytics-kpi-card" style="background:var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Phân Cụm K-Means</div>
+                        <strong id="module2-current-kmeans" style="font-size:14px;">Chưa có</strong>
+                    </div>
+                    <div class="analytics-kpi-card" style="background:var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Đánh Giá DBSCAN</div>
+                        <strong id="module2-current-dbscan" style="font-size:14px;">Chưa có</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURE IMPORTANCE MATRIX CARD -->
+            <div class="minimal-card">
+                <div class="card-header flex-between" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 16px;">
+                    <div>
+                        <h3><i class="fa-solid fa-chart-line text-primary"></i> Ma Trận Trọng Số Yếu Tố & Ảnh Hưởng Chi Phí Bồi Thường</h3>
+                        <p>Tác động của các biến đặc trưng lên thuật toán phân cụm và chi phí tổn thất bảo hiểm</p>
+                    </div>
+                    <span class="status-indicator"><i class="fa-solid fa-microchip"></i> Trọng Số Yếu Tố AI</span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <thead>
+                            <tr style="background: var(--bg-card-subtle); color: var(--text-muted); text-align: left;">
+                                <th style="padding: 10px 14px; width: 22%;">Chỉ Số / Yếu Tố</th>
+                                <th style="padding: 10px 14px; width: 16%;">Trọng Số AI (%)</th>
+                                <th style="padding: 10px 14px; width: 24%;">Tác Động Bảo Phí & Bồi Thường</th>
+                                <th style="padding: 10px 14px; width: 22%;">Ảnh Hưởng Phân Cụm</th>
+                                <th style="padding: 10px 14px; width: 16%;">Thẩm Định Nghiệp Vụ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 700;"><i class="fa-solid fa-file-invoice-dollar text-danger" style="margin-right:6px;"></i> Lịch Sử Bồi Thường</td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <strong style="color: #dc2626; font-size: 13px;">35%</strong>
+                                        <div style="flex:1; background: #e2e8f0; height: 6px; border-radius: 3px;">
+                                            <div style="width: 35%; background: #dc2626; height: 100%; border-radius: 3px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 12px 14px; color: #dc2626; font-weight: 600;">Tăng +20% đến +45% bảo phí</td>
+                                <td style="padding: 12px 14px;">Biến tách cụm mạnh nhất: Cụm 3 (Rủi ro Rất cao) TB 3,24 lần, 57,3 triệu bồi thường/3 năm</td>
+                                <td style="padding: 12px 14px;"><span class="badge-tag-danger">Tăng mức miễn thường</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 700;"><i class="fa-solid fa-coins text-primary" style="margin-right:6px;"></i> Giá Trị Xe Định Giá</td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <strong style="color: #2563eb; font-size: 13px;">25%</strong>
+                                        <div style="flex:1; background: #e2e8f0; height: 6px; border-radius: 3px;">
+                                            <div style="width: 25%; background: #2563eb; height: 100%; border-radius: 3px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 12px 14px; color: #2563eb; font-weight: 600;">Tỷ lệ phí cơ bản 1.00% – 2.10%</td>
+                                <td style="padding: 14px;">Đã chuẩn hoá Z-Score để giá trị xe (tới 1,3 tỷ) không chi phối khoảng cách Euclid</td>
+                                <td style="padding: 12px 14px;"><span class="badge-tag-primary">Gói Gara Chính Hãng</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 700;"><i class="fa-solid fa-briefcase text-warning" style="margin-right:6px;"></i> Mục Đích Sử Dụng</td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <strong style="color: #d97706; font-size: 13px;">18%</strong>
+                                        <div style="flex:1; background: #e2e8f0; height: 6px; border-radius: 3px;">
+                                            <div style="width: 18%; background: #d97706; height: 100%; border-radius: 3px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 12px 14px; color: #d97706; font-weight: 600;">Grab/Taxi +25%; Chở hàng +35%</td>
+                                <td style="padding: 12px 14px;">Dịch chuyển tọa độ về vùng Scatter Plot rủi ro cao</td>
+                                <td style="padding: 12px 14px;"><span class="badge-tag-warning">Bắt buộc thiết bị GPS</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 14px; font-weight: 700;"><i class="fa-solid fa-gauge-high text-info" style="margin-right:6px;"></i> Tần Suất Di Chuyển</td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <strong style="color: #0284c7; font-size: 13px;">12%</strong>
+                                        <div style="flex:1; background: #e2e8f0; height: 6px; border-radius: 3px;">
+                                            <div style="width: 12%; background: #0284c7; height: 100%; border-radius: 3px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 12px 14px; color: #0284c7; font-weight: 600;">+0.05M cho mỗi 1,000 km vượt hạn mức</td>
+                                <td style="padding: 12px 14px;">Tăng xác suất va quẹt, đẩy về phía tâm cụm cao</td>
+                                <td style="padding: 12px 14px;"><span class="badge-tag-info">Khuyên dùng bảo dưỡng</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 14px; font-weight: 700;"><i class="fa-solid fa-video text-success" style="margin-right:6px;"></i> Thiết Bị An Toàn</td>
+                                <td style="padding: 12px 14px;">
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <strong style="color: #16a34a; font-size: 13px;">10%</strong>
+                                        <div style="flex:1; background: #e2e8f0; height: 6px; border-radius: 3px;">
+                                            <div style="width: 10%; background: #16a34a; height: 100%; border-radius: 3px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 12px 14px; color: #16a34a; font-weight: 600;">Giảm -0.3M (Cam) & -0.2M (LS tốt)</td>
+                                <td style="padding: 12px 14px;">Cụm 3 chỉ 42% có camera, thấp nhất trong 4 cụm (Cụm 0: 73%)</td>
+                                <td style="padding: 12px 14px;"><span class="badge-tag-success">Tặng cứu hộ 24/7</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Algorithm Theoretical Overview Collapsible Panel -->
+            <div class="minimal-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-cogs text-primary"></i> Tổng Quan Thuật Toán Học Máy (K-Means & DBSCAN)</h3>
+                    <p>Nền tảng toán học phân loại nhóm rủi ro và nhận diện hồ sơ tổn thất bất thường</p>
+                </div>
+                <div class="algo-details">
+                    <div class="algo-block">
+                        <h4>Phân Cụm K-Means (K-Means Clustering)</h4>
+                        <p>Phân chia 1.200 xe thành K = 4 cụm bằng cách tối thiểu hoá tổng khoảng cách Euclid bình phương tới tâm cụm, trên 12 đặc trưng đã chuẩn hoá Z-Score (loại customer_id, current_premium_m, vehicle_brand, region để tránh rò rỉ và thứ tự giả).</p>
+                        <ul>
+                            <li>Chọn K = 4: Silhouette 0,205 (cao hơn mọi K từ 5 đến 8; K = 2 cao nhất 0,334 nhưng quá ít tầng phí), WCSS giảm chậm dần sau K = 4, đáp ứng 4 tầng phí nghiệp vụ.</li>
+                            <li>Cụm đánh số theo bồi thường TB tăng dần: Cụm 0 Thấp (277), Cụm 1 Trung bình thấp (363), Cụm 2 Trung bình cao (336), Cụm 3 Rất cao (224). Loss Ratio lần lượt 23,8%, 13,4%, 24,8%, 78,0%.</li>
+                        </ul>
+                    </div>
+                    <div class="algo-block">
+                        <h4>Phát Hiện Điểm Ngoại Lệ DBSCAN</h4>
+                        <p>Phân cụm dựa trên mật độ dữ liệu để tự động cô lập các hồ sơ bồi thường bất thường mà không bị giới hạn số cụm cố định.</p>
+                        <ul>
+                            <li>Chạy trên PCA 2D (giữ 52,8% phương sai), eps = 0,5, min_samples = 10 → <span id="kpi-outliers">35</span> hồ sơ ngoại lai (2,9%), trong đó 26 hồ sơ thuộc Cụm 3.</li>
+                            <li>Ngoại lai là cờ đỏ để giám định viên kiểm tra thêm (hoá đơn, biên bản, km thực tế), không phải kết luận gian lận.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 ENTERPRISE ANALYTICS SECTIONS WITH HD LIGHTBOX IMAGE ZOOM -->
+            <div class="analytics-layout" style="display:grid; gap:20px;">
+                <!-- 1. Elbow & Silhouette & Radar Chart -->
+                <div class="minimal-card">
+                    <div class="card-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-sliders text-primary"></i> Tối Ưu Phân Cụm (Elbow & Silhouette) & Biểu Đồ Radar Đa Chiều</h3>
+                            <p>Lựa chọn số cụm K=4 (Elbow & Silhouette) và phân tích đặc trưng đa chiều giữa các phân khúc</p>
+                        </div>
+                        <span class="range-badge-light"><i class="fa-solid fa-magnifying-glass-plus"></i> Click sơ đồ để phóng to HD</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                        <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                            <img src="images/03_elbow_silhouette.png" alt="Phương pháp Elbow và Silhouette Score" />
+                            <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                        </div>
+                        <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                            <img src="images/05_radar_chart.png" alt="Biểu đồ Radar đặc trưng phân cụm" />
+                            <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Cluster Results Dashboard -->
+                <div class="minimal-card">
+                    <div class="card-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-chart-pie text-primary"></i> Bảng Điều Khiển Phân Bố Cụm Rủi Ro</h3>
+                            <p>Tổng quan tỷ lệ phân bố 4 cụm rủi ro, ma trận bảo phí và đặc trưng loại phương tiện</p>
+                        </div>
+                        <span class="range-badge-light"><i class="fa-solid fa-magnifying-glass-plus"></i> Click sơ đồ để phóng to HD</span>
+                    </div>
+                    <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                        <img src="images/04_cluster_results_dashboard.png" alt="Bảng điều khiển phân bố cụm rủi ro" />
+                        <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD (300 DPI)</div>
+                    </div>
+                </div>
+
+                <!-- 3. Scatter Plot & Vehicle Premium -->
+                <div class="minimal-card">
+                    <div class="card-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-chart-bar text-primary"></i> Đồ Thị Phân Tán Mức Phí & Phí Trung Bình Theo Dòng Xe</h3>
+                            <p>Đặc trưng TB, Loss Ratio theo cụm và phí trung bình theo loại xe trên 1.200 xe</p>
+                        </div>
+                        <span class="range-badge-light"><i class="fa-solid fa-magnifying-glass-plus"></i> Click sơ đồ để phóng to HD</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                        <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                            <img src="images/07_heatmap_bar.png" alt="Phân bố tương quan mức phí" />
+                            <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                        </div>
+                        <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                            <img src="images/08_premium_by_vehicle.png" alt="Phí bảo hiểm trung bình theo dòng xe" />
+                            <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. K-Means vs DBSCAN -->
+                <div class="minimal-card">
+                    <div class="card-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-code-compare text-primary"></i> So Sánh Phân Cụm K-Means vs DBSCAN & Phát Hiện Điểm Ngoại Lệ</h3>
+                            <p>DBSCAN trên PCA 2D (eps = 0,5, min_samples = 10) gắn cờ 35 hồ sơ ngoại lai (2,9%) cần thẩm định riêng</p>
+                        </div>
+                        <span class="range-badge-light"><i class="fa-solid fa-magnifying-glass-plus"></i> Click sơ đồ để phóng to HD</span>
+                    </div>
+                    <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                        <img src="images/04b_dbscan_vs_kmeans.png" alt="So sánh DBSCAN và K-Means phát hiện điểm ngoại lệ" />
+                        <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                    </div>
+                </div>
+
+                <!-- 5. Pricing Matrix & Policy Recommendations -->
+                <div class="minimal-card">
+                    <div class="card-header flex-between">
+                        <div>
+                            <h3><i class="fa-solid fa-lightbulb text-primary"></i> Ma Trận Định Phí Rủi Ro & Khuyến Nghị Nghiệp Vụ Bảo Hiểm AI</h3>
+                            <p>Đề xuất chính sách điều chỉnh phí và chiến lược giữ chân khách hàng theo nhóm rủi ro</p>
+                        </div>
+                        <span class="range-badge-light"><i class="fa-solid fa-magnifying-glass-plus"></i> Click sơ đồ để phóng to HD</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                        <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                            <img src="images/09_pricing_matrix.png" alt="Ma trận định phí rủi ro bảo hiểm" />
+                            <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                        </div>
+                        <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                            <img src="images/11_pricing_recommendation.png" alt="Khuyến nghị chiến lược định phí bảo hiểm AI" />
+                            <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             2. HỒ SƠ KHÁCH HÀNG & TRA CỨU (tab-dataset)
+             =================================================================== -->
+        <section id="tab-dataset" class="tab-panel">
+            <div class="module-banner">
+                <div class="module-title">
+                    <h2><i class="fa-solid fa-users-viewfinder text-primary"></i> Quản Lý & Tra Cứu Danh Mục 1.200 Xe</h2>
+                    <p>Bộ dữ liệu thực hành Bài toán 1 (1.200 xe) đã phân cụm K-Means — Tra cứu tức thì và phân trang linh hoạt</p>
+                </div>
+                <div class="hero-slogan-frame">
+                    <div class="slogan-badge-icon">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div class="slogan-text">1.200 Xe Đã Phân Cụm AI</div>
+                </div>
+            </div>
+
+            <!-- Top Portfolio KPI Cards -->
+            <div class="analytics-kpi-grid">
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label">Tổng Danh Mục</div>
+                    <div class="analytics-kpi-val" id="kpi-total-n2">1.200</div>
+                    <div class="analytics-kpi-sub">Hợp Đồng Đang Quản Lý</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label">Phân Phúc Rủi Ro</div>
+                    <div class="analytics-kpi-val">4 Phân Cấp</div>
+                    <div class="analytics-kpi-sub">Từ Cụm 0 Đến Cụm 3</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label">Hồ Sơ Rủi Ro Cao</div>
+                    <div class="analytics-kpi-val" style="color:var(--risk-vhigh);" id="kpi-highrisk">560</div>
+                    <div class="analytics-kpi-sub">Cụm 2 (Trung bình cao) + Cụm 3 (Rất cao)</div>
+                </div>
+                <div class="analytics-kpi-card">
+                    <div class="analytics-kpi-label">Bảo Phí Trung Bình</div>
+                    <div class="analytics-kpi-val" style="color:var(--primary-blue);" id="kpi-avgprem">13.19M</div>
+                    <div class="analytics-kpi-sub">Triệu VNĐ/năm</div>
+                </div>
+            </div>
+
+            <div class="minimal-card">
+                <div class="card-header flex-between" style="flex-wrap:wrap; gap:14px; align-items:center;">
+                    <div>
+                        <h3><i class="fa-solid fa-table-list text-primary"></i> Danh Sách 1.200 Hồ Sơ Xe Đã Phân Cụm</h3>
+                        <p>Tra cứu nhanh thông tin phương tiện, rủi ro và nhóm phí AI được gán</p>
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                        <div style="margin:0; flex:1; min-width:240px;">
+                            <input type="text" id="dataset-search-input" placeholder="Tìm theo mã KH-LAB, loại xe, hãng xe hoặc cụm (ví dụ: rủi ro cao)..." oninput="onDatasetSearchInput(this.value)" style="width:100%; padding:8px 14px; border-radius:20px; border:1px solid var(--border-color); font-size:12.5px;" />
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="font-size:12px; color:var(--text-muted);">Hiển thị:</span>
+                            <select id="dataset-page-size" onchange="onDatasetPageSizeChange(this.value)" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-color); font-size:12px;">
+                                <option value="10">10 dòng / trang</option>
+                                <option value="25" selected>25 dòng / trang</option>
+                                <option value="50">50 dòng / trang</option>
+                                <option value="100">100 dòng / trang</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Table -->
+                <div class="portfolio-table-wrapper">
+                    <table class="portfolio-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Khách Hàng</th>
+                                <th>Loại Xe</th>
+                                <th>Giá Trị Xe</th>
+                                <th>Lịch Sử Bồi Thường</th>
+                                <th>Phân Cụm Rủi Ro</th>
+                                <th>Phí Đề Xuất AI</th>
+                                <th>Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataset-table-body">
+                            <!-- Filled dynamically by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Footer -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; gap:10px;">
+                    <div id="dataset-pagination-info" style="font-size:12.5px; font-weight:600; color:var(--text-muted);">
+                        Hiển thị 1-25 trong tổng số 1.200 xe
+                    </div>
+                    <div id="dataset-page-numbers" style="display:flex; gap:5px;">
+                        <!-- Pagination buttons generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             3. TÍNH PHÍ BỒI THƯỜNG & ĐỊNH PHÍ CÁ THỂ HÓA (tab-calculator)
+             =================================================================== -->
+        <section id="tab-calculator" class="tab-panel">
+            <div class="module-banner">
+                <div class="module-title">
+                    <h2><i class="fa-solid fa-calculator text-primary"></i> Mô Hình Định Phí & Đánh Giá Rủi Ro Xe Cơ Giới</h2>
+                    <p>Nhập thông số phương tiện, thông tin người lái và lịch sử bồi thường để nhận đề xuất bảo phí cá thể hóa tức thì.</p>
+                </div>
+                <!-- Slogan Badge -->
+                <div class="hero-slogan-frame">
+                    <div class="slogan-badge-icon">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <div class="slogan-text">
+                        Định phí cá thể hóa — Phân cụm rủi ro xe cơ giới
+                    </div>
+                </div>
+            </div>
+
+            <div class="calculator-layout">
+                <!-- FORM INPUT PANEL -->
+                <div class="minimal-card form-panel">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-sliders text-primary"></i> Thông Số Phương Tiện & Yếu Tố Rủi Ro</h3>
+                        <p>Điều chỉnh các biến số bên dưới để quan sát sự thay đổi của bảo phí gốc và bảo phí cuối cùng</p>
+                    </div>
+
+                    <!-- Dynamic Loaded Customer Banner & Baseline Comparison -->
+                    <div id="loaded-customer-banner-container"></div>
+
+                    <form id="pricing-form">
+                        <!-- Section A: Thông Tin Phương Tiện -->
+                        <div class="form-section-title">
+                            <i class="fa-solid fa-car"></i> A. Thông Tin Phương Tiện
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-vtype">Loại xe cơ giới</label>
+                                <select id="input-vtype">
+                                    <option value="Motorbike">Xe Máy (Motorbike)</option>
+                                    <option value="Sedan" selected>Ô tô Sedan</option>
+                                    <option value="SUV">Ô tô SUV / Crossover</option>
+                                    <option value="Xe tải nhỏ">Xe tải nhỏ (< 3.5 tấn)</option>
+                                    <option value="Xe tải">Xe tải nặng (≥ 3.5 tấn)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-brand">Hãng sản xuất</label>
+                                <select id="input-brand">
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Kia">Kia</option>
+                                    <option value="VinFast">VinFast</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="Isuzu">Isuzu</option>
+                                    <option value="Yamaha">Yamaha</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Full Width Vehicle Value Slider & Direct Input -->
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <label for="input-value" style="font-weight: 700;">
+                                    <i class="fa-solid fa-coins text-primary"></i> Giá trị xe định giá (Triệu VNĐ)
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span style="font-size: 11.5px; font-weight: 600; color: var(--text-muted);">Nhập tay:</span>
+                                    <input type="number" id="input-value-number" value="650" min="10" max="50000" step="10" class="input-number-inline" title="Nhập giá trị xe chính xác bằng con số">
+                                    <span class="range-badge-light" id="val-badge">650 Triệu VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="range-wrapper">
+                                <input type="range" id="input-value" min="10" max="10000" step="10" value="650" style="width: 100%;">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-engine">Dung tích động cơ (cc)</label>
+                                <input type="number" id="input-engine" value="1800" min="50" max="8000" step="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-vage">Tuổi xe (năm)</label>
+                                <input type="number" id="input-vage" value="3" min="0" max="25">
+                            </div>
+                        </div>
+
+                        <!-- Section B: Thông Tin Tài Xế & Mục Đích Sử Dụng -->
+                        <div class="form-section-title">
+                            <i class="fa-solid fa-user-shield"></i> B. Thông Tin Tài Xế & Tần Suất Di Chuyển
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-dage">Tuổi người lái</label>
+                                <input type="number" id="input-dage" value="35" min="18" max="75">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-exp">Kinh nghiệm lái (năm)</label>
+                                <input type="number" id="input-exp" value="12" min="0" max="55">
+                            </div>
+                        </div>
+
+                        <div class="form-row triple-row">
+                            <div class="form-group">
+                                <label for="input-usage">Mục đích sử dụng</label>
+                                <select id="input-usage">
+                                    <option value="Cá nhân">Đi lại cá nhân / Gia đình</option>
+                                    <option value="Kinh doanh">Kinh doanh dịch vụ (Grab/Taxi)</option>
+                                    <option value="Chở hàng">Vận tải hàng hóa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-km">Số Km đi/năm</label>
+                                <input type="number" id="input-km" value="15000" min="1000" max="100000" step="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-region">Khu vực lưu thông</label>
+                                <select id="input-region">
+                                    <option value="Ngoại ô">Ngoại ô / Nông thôn</option>
+                                    <option value="Đô thị">Thành phố / Đô thị loại 1</option>
+                                    <option value="Nội thành">Nội thành đông đúc (HN/HCM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Section C: Yếu Tố Rủi Ro & Lịch Sử Bồi Thường -->
+                        <div class="form-section-title">
+                            <i class="fa-solid fa-triangle-exclamation"></i> C. Yếu Tố Rủi Ro & Lịch Sử Bồi Thường
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-claims">Số lần bồi thường (3 năm)</label>
+                                <input type="number" id="input-claims" value="1" min="0" max="15">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-claim-amt">Tổng tiền bồi thường (Triệu VNĐ)</label>
+                                <input type="number" id="input-claim-amt" value="8.5" min="0" max="300" step="0.5">
+                            </div>
+                        </div>
+
+                        <!-- Checkboxes -->
+                        <div class="checkboxes-row">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="input-dashcam" checked>
+                                <span class="checkmark"></span>
+                                <span>Có Camera hành trình (-0.3M)</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="input-history" checked>
+                                <span class="checkmark"></span>
+                                <span>Lịch sử BH không bồi thường (-0.2M)</span>
+                            </label>
+                        </div>
+
+                        <!-- Complete Action Buttons Toolbar for Form -->
+                        <div class="form-actions-bar">
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="btn-action-primary" onclick="calculatePremium()" title="Tính toán lại mức bảo phí tức thì">
+                                    <i class="fa-solid fa-calculator"></i> Tính Phí Ngay
+                                </button>
+                                <button type="button" class="btn-action-secondary" onclick="resetPricingForm()" title="Khôi phục thông số mặc định ban đầu">
+                                    <i class="fa-solid fa-rotate-left"></i> Đặt Lại Mặc Định
+                                </button>
+                            </div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="btn-action-secondary" onclick="exportQuotation()" title="In hoặc xuất phiếu báo giá PDF">
+                                    <i class="fa-solid fa-file-invoice-dollar" style="color:var(--primary-blue);"></i> Xuất Báo Giá
+                                </button>
+                                <button type="button" class="btn-action-secondary" onclick="askAIAboutCurrentCalculation()" title="Gửi hồ sơ tính phí hiện tại cho trợ lý AI">
+                                    <i class="fa-solid fa-robot" style="color:#8b5cf6;"></i> Hỏi AI Đánh Giá
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RESULT CALCULATED PANEL -->
+                <div class="minimal-card result-panel">
+                    <div class="card-header flex-between" style="margin-bottom: 14px;">
+                        <div>
+                            <h3><i class="fa-solid fa-receipt text-primary"></i> Kết Quả Định Phí & Đánh Giá AI</h3>
+                            <p>Tóm tắt kết quả định phí tự động từ thuật toán Machine Learning</p>
+                        </div>
+                        <span class="status-indicator"><i class="fa-solid fa-circle-check"></i> Đã Tính Toán</span>
+                    </div>
+
+                    <!-- Hero Premium KPI Box -->
+                    <div class="hero-premium-kpi-card">
+                        <div class="hero-premium-label">PHÍ BẢO HIỂM ĐỀ XUẤT CUỐI CÙNG</div>
+                        <div class="hero-premium-main" id="res-final-premium">
+                            10.85 <small>Triệu VNĐ / năm</small>
+                        </div>
+                        <div class="hero-premium-sub" id="res-monthly-premium">
+                            ≈ 904,000 VNĐ / tháng
+                        </div>
+                    </div>
+
+                    <!-- Risk Score & Cluster Box -->
+                    <div id="cluster-result-card" class="minimal-cluster-box cluster-med">
+                        <div class="cluster-meta-row">
+                            <div>
+                                <span class="cluster-label-sub">RỦI RO & PHÂN CỤM THUẬT TOÁN</span>
+                                <h3 id="res-cluster-name" class="cluster-title-display">🔵 Rủi ro Trung bình thấp</h3>
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="cluster-label-sub">ĐIỂM RỦI RO (RISK SCORE)</span>
+                                <div id="res-risk-score" style="font-size: 15px; font-weight: 800; color: var(--primary-blue);">58 / 100</div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Progress Indicator Bar -->
+                        <div class="risk-score-bar-container">
+                            <div class="risk-score-track">
+                                <div id="res-risk-bar" class="risk-score-fill" style="width: 58%;"></div>
+                            </div>
+                        </div>
+
+                        <p id="res-cluster-desc" style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; margin-top: 4px;">
+                            Nhóm phương tiện ô tô Sedan tiêu chuẩn, rủi ro ở mức trung bình.
+                        </p>
+                    </div>
+
+                    <!-- Base Premium Box -->
+                    <div class="premium-summary-card">
+                        <span class="summary-label"><i class="fa-solid fa-calculator text-primary"></i> Phí Bảo Hiểm Gốc AI</span>
+                        <span class="summary-val" id="res-base-premium">10.85 Triệu VNĐ/năm</span>
+                    </div>
+
+                    <!-- Waterfall Breakdown List -->
+                    <div class="breakdown-minimal">
+                        <h4><i class="fa-solid fa-list-check"></i> Chi Tiết Phân Rã Yếu Tố Phí (Triệu VNĐ)</h4>
+                        <div class="waterfall-list-minimal" id="waterfall-container">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Strategy Action Box -->
+                    <div class="strategy-card-minimal" id="strategy-box">
+                        <strong class="strategy-title"><i class="fa-solid fa-clipboard-list text-primary"></i> Định Hướng Nghiệp Vụ & Thẩm Định Chi Tiết:</strong>
+                        <div id="res-strategy-text">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTUARIAL PRICING DASHBOARD CARD (BÀI TOÁN 2: ĐỊNH PHÍ ACTUARIAL) -->
+            <div class="minimal-card" style="margin-top: 24px;">
+                <div class="card-header flex-between">
+                    <div>
+                        <h3><i class="fa-solid fa-chart-pie text-primary"></i> Sơ Đồ Bảng Điều Khiển Định Phí Actuarial 6 Chiều (Toán Định Phí Thực Tế)</h3>
+                        <p>Trực quan hóa kết quả tính toán Tần suất tổn thất (f), Mức độ bồi thường (s), Phí thuần (PP), Tỷ lệ tổn thất (Loss Ratio %) và Ma trận biểu phí theo 5 loại xe cơ giới</p>
+                    </div>
+                    <span class="range-badge-light"><i class="fa-solid fa-magnifying-glass-plus"></i> Click sơ đồ để phóng to HD</span>
+                </div>
+                <div class="chart-img-container" onclick="openImageModal(this.querySelector('img'))">
+                    <img src="images/dinh_phi_actuarial_dashboard.png" alt="Bảng điều khiển định phí bảo hiểm Actuarial 6 phân tích" />
+                    <div class="chart-img-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i> Xem phóng to HD (300 DPI)</div>
+                </div>
+
+                <!-- 4 Actuarial Key Metric Highlights -->
+                <div class="analytics-kpi-grid" style="margin-top: 16px; margin-bottom: 0;">
+                    <div class="analytics-kpi-card" style="background: var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Tổng Phí Thuần (∑ PP)</div>
+                        <div class="analytics-kpi-val" style="color: #10b981; font-size: 18px;" id="kpi-pp">6.244 Tỷ VNĐ</div>
+                        <div class="analytics-kpi-sub">Kỳ vọng bồi thường năm</div>
+                    </div>
+                    <div class="analytics-kpi-card" style="background: var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Tổng Doanh Thu Phí Đề Xuất</div>
+                        <div class="analytics-kpi-val" style="color: var(--primary-blue); font-size: 18px;" id="kpi-cp">15.825 Tỷ VNĐ</div>
+                        <div class="analytics-kpi-sub" id="kpi-cp-sub">∑ CP_final (1.200 xe)</div>
+                    </div>
+                    <div class="analytics-kpi-card" style="background: var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Tỷ Lệ Tổn Thất Đề Xuất</div>
+                        <div class="analytics-kpi-val" style="color: #f59e0b; font-size: 18px;" id="kpi-lr">39.46%</div>
+                        <div class="analytics-kpi-sub">Đảm bảo an toàn quỹ (&lt; 60%)</div>
+                    </div>
+                    <div class="analytics-kpi-card" style="background: var(--bg-card-subtle);">
+                        <div class="analytics-kpi-label">Tổng Phí Kèm VAT 10%</div>
+                        <div class="analytics-kpi-val" style="color: #8b5cf6; font-size: 18px;" id="kpi-gross">17.407 Tỷ VNĐ</div>
+                        <div class="analytics-kpi-sub">Gross Premium toàn danh mục</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             4. TRỢ LÝ AI HỎI ĐÁP (tab-chatbot)
+             =================================================================== -->
+        <section id="tab-chatbot" class="tab-panel">
+            <div class="module-banner">
+                <div class="module-title">
+                    <h2><i class="fa-solid fa-headset text-primary"></i> Trợ Lý AI Tư Vấn & Hỏi Đáp Bảo Hiểm</h2>
+                    <p>Trò chuyện và hỏi đáp tự động về điều khoản bảo hiểm, quy trình bồi thường và định phí rủi ro</p>
+                </div>
+                <div class="hero-slogan-frame">
+                    <div class="slogan-badge-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="slogan-text">Trợ Lý AI Hỗ Trợ 24/7</div>
+                </div>
+            </div>
+
+            <div class="minimal-card chat-module">
+                <div class="card-header flex-between" style="margin-bottom:12px;">
+                    <div>
+                        <h3><i class="fa-solid fa-robot text-primary"></i> Trợ Lý Virtual Assistant AutoInsure</h3>
+                        <p>Chọn câu hỏi gợi ý bên dưới hoặc nhập thắc mắc của bạn để được hỗ trợ tự động ngay lập tức</p>
+                    </div>
+                    <span class="status-indicator"><i class="fa-solid fa-circle text-success" style="font-size:8px;"></i> Sẵn Sàng Hỗ Trợ</span>
+                </div>
+
+                <!-- Quick Questions Bar (Featured Pills) -->
+                <div class="quick-questions" id="quick-questions" style="margin-bottom: 14px;">
+                    <button type="button" class="quick-question" onclick="askQuickQuestion(this)">💧 Bảo hiểm thủy kích & ngập nước ô tô</button>
+                    <button type="button" class="quick-question" onclick="askQuickQuestion(this)">⚡ Quy trình & Thời gian bồi thường Smart Contract (30s - 3 phút)</button>
+                    <button type="button" class="quick-question" onclick="askQuickQuestion(this)">🧮 Mức miễn thường (Deductible) & mẹo giảm phí BH</button>
+                    <button type="button" class="quick-question" onclick="askQuickQuestion(this)">🐱‍👤 Bảo hiểm mất cắp bộ phận (gương, logo, nẹp)</button>
+                    <button type="button" class="quick-question" onclick="askQuickQuestion(this)">⚡ Bảo hiểm xe điện & bộ Pin xe điện EV</button>
+                    <button type="button" class="quick-question" onclick="askQuickQuestion(this)">🔧 Điều khoản Gara chính hãng & không khấu hao phụ tùng</button>
+                </div>
+
+                <!-- Chat Conversation Window -->
+                <div id="chat-window" class="chat-window">
+                    <div class="chat-message bot">
+                        <div class="message-bubble">
+                            <p><strong>Xin chào!</strong> Tôi là trợ lý bảo hiểm AutoInsure. Bạn có thể chọn câu hỏi gợi ý phía trên hoặc nhập thắc mắc của bạn bên dưới để được tư vấn tự động ngay lập tức!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Row -->
+                <div class="chat-input-row">
+                    <input type="text" id="chat-input" placeholder="Nhập thắc mắc bảo hiểm của bạn tại đây... (Ví dụ: 'Quy trình bồi thường', 'Thủy kích')" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage();}" />
+                    <button type="button" id="chat-send-btn" class="btn-send" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i> Gửi</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             5. QUẢN LÝ HỒ SƠ BỒI THƯỜNG (tab-ticket)
+             =================================================================== -->
+        <section id="tab-ticket" class="tab-panel">
+            <div class="module-banner">
+                <div class="module-title">
+                    <h2><i class="fa-solid fa-clipboard-check text-primary"></i> Quản Lý & Tra Cứu Hồ Sơ Bồi Thường (Ticket System)</h2>
+                    <p>Đăng ký yêu cầu bồi thường mới, đính kèm chứng từ hiện trường và tra cứu tiến độ xử lý realtime</p>
+                </div>
+                <div class="hero-slogan-frame">
+                    <div class="slogan-badge-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+                    <div class="slogan-text">8 Hồ Sơ Bồi Thường Mẫu Đang Xử Lý</div>
+                </div>
+            </div>
+
+            <!-- Status Workflow Pipeline Bar (Interactive Filter) -->
+            <div class="claims-pipeline-bar" id="claims-pipeline-filter" role="tablist" aria-label="Lọc hồ sơ theo tiến trình bồi thường">
+                <button type="button" class="pipeline-step active" id="pipe-filter-all" onclick="filterTicketsByPipelineStep('all')" title="Xem tất cả hồ sơ">
+                    <div class="pipeline-step-left">
+                        <i class="fa-solid fa-layer-group" style="font-size:12px; color:var(--primary-blue);"></i>
+                        <span>Tất cả hồ sơ</span>
+                    </div>
+                    <span class="pipeline-step-count" id="pipe-count-all">0</span>
+                </button>
+                <button type="button" class="pipeline-step" id="pipe-filter-1" onclick="filterTicketsByPipelineStep('1. Tiếp nhận hồ sơ')" title="Lọc hồ sơ ở Bước 1: Tiếp nhận">
+                    <div class="pipeline-step-left">
+                        <span class="pipeline-step-num">1</span>
+                        <span>1. Tiếp nhận hồ sơ</span>
+                    </div>
+                    <span class="pipeline-step-count" id="pipe-count-1">0</span>
+                </button>
+                <button type="button" class="pipeline-step" id="pipe-filter-2" onclick="filterTicketsByPipelineStep('2. Kiểm tra chứng từ')" title="Lọc hồ sơ ở Bước 2: Kiểm tra chứng từ">
+                    <div class="pipeline-step-left">
+                        <span class="pipeline-step-num">2</span>
+                        <span>2. Kiểm tra chứng từ</span>
+                    </div>
+                    <span class="pipeline-step-count" id="pipe-count-2">0</span>
+                </button>
+                <button type="button" class="pipeline-step" id="pipe-filter-3" onclick="filterTicketsByPipelineStep('3. Giám định kỹ thuật')" title="Lọc hồ sơ ở Bước 3: Giám định kỹ thuật">
+                    <div class="pipeline-step-left">
+                        <span class="pipeline-step-num">3</span>
+                        <span>3. Giám định kỹ thuật</span>
+                    </div>
+                    <span class="pipeline-step-count" id="pipe-count-3">0</span>
+                </button>
+                <button type="button" class="pipeline-step" id="pipe-filter-4" onclick="filterTicketsByPipelineStep('4. Phê duyệt bảo lãnh')" title="Lọc hồ sơ ở Bước 4: Phê duyệt bảo lãnh">
+                    <div class="pipeline-step-left">
+                        <span class="pipeline-step-num">4</span>
+                        <span>4. Phê duyệt bảo lãnh</span>
+                    </div>
+                    <span class="pipeline-step-count" id="pipe-count-4">0</span>
+                </button>
+                <button type="button" class="pipeline-step" id="pipe-filter-5" onclick="filterTicketsByPipelineStep('5. Chi trả bồi thường')" title="Lọc hồ sơ ở Bước 5: Chi trả bồi thường">
+                    <div class="pipeline-step-left">
+                        <span class="pipeline-step-num">5</span>
+                        <span>5. Chi trả bồi thường</span>
+                    </div>
+                    <span class="pipeline-step-count" id="pipe-count-5">0</span>
+                </button>
+            </div>
+
+            <div class="minimal-card">
+                <div class="card-header flex-between">
+                    <div>
+                        <h3><i class="fa-solid fa-plus-circle text-primary"></i> Đăng Ký Hồ Sơ Yêu Cầu Bồi Thường Mới</h3>
+                        <p>Tạo hồ sơ sự cố bồi thường mới và nhận mã Ticket theo dõi tự động</p>
+                    </div>
+                    <span class="range-badge-light"><i class="fa-solid fa-database"></i> Quản Lý Ticket Online</span>
+                </div>
+
+                <!-- Form Tạo Ticket -->
+                <form id="ticket-form" style="display:grid; gap:14px; background:var(--bg-card-subtle); padding:18px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:20px;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticket-name">Tên Khách Hàng (*)</label>
+                            <input type="text" id="ticket-name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-policy">Mã Hợp Đồng Bảo Hiểm (*)</label>
+                            <input type="text" id="ticket-policy" placeholder="Ví dụ: POL-2026-99" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticket-phone">Số Điện Thoại Liên Hệ (*)</label>
+                            <input type="text" id="ticket-phone" placeholder="Ví dụ: 0988 123 456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-desc">Mô Tả Sự Cố Bồi Thường (*)</label>
+                            <input type="text" id="ticket-desc" placeholder="Ví dụ: Va quẹt móp thân xe cửa trước bên phụ" required>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <button type="button" id="ticket-submit-btn" onclick="submitNewTicket()" class="btn-send" style="padding:10px 24px;">
+                            <i class="fa-solid fa-paper-plane"></i> Khởi Tạo Ticket Bồi Thường
+                        </button>
+                        <div id="ticket-result" style="font-size:13px; font-weight:700;"></div>
+                    </div>
+                </form>
+
+                <!-- Claims Directory Search Header -->
+                <div class="card-header flex-between" style="margin-top:10px; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <h3><i class="fa-solid fa-folder-open text-primary"></i> Danh Sách Hồ Sơ Bồi Thường (Ticket System)</h3>
+                        <p>Tra cứu nhanh tiến độ xử lý ticket bồi thường theo tên, mã hợp đồng, SĐT hoặc trạng thái</p>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="ticket-search-input" placeholder="🔍 Tìm kiếm theo tên, mã HĐ, SĐT..." oninput="onTicketSearchInput(this.value)" style="min-width:240px; padding:8px 14px; border-radius:20px; border:1px solid var(--border-color); font-size:12.5px; background:var(--bg-input); color:var(--text-primary);" />
+                        <button type="button" class="btn-outline-primary" onclick="addSampleTickets()" style="padding:6px 12px; font-size:12px; border-radius:20px; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-rotate-left"></i> Nạp 8 Mẫu
+                        </button>
+                        <button type="button" class="btn-outline-primary" onclick="exportTicketsCSV()" style="padding:6px 12px; font-size:12px; border-radius:20px; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-file-csv"></i> Xuất CSV
+                        </button>
+                        <button type="button" class="btn-outline-danger" onclick="clearAllTickets()" style="padding:6px 12px; font-size:12px; border-radius:20px; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-trash-can"></i> Xóa Hết
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Claims Container -->
+                <div id="ticket-list-container">
+                    <!-- Ticket cards loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- IMAGE LIGHTBOX MODAL WITH INTERACTIVE ZOOM & FULLSCREEN CONTROLS -->
+    <div id="image-modal" class="image-modal" onclick="closeImageModal(event)">
+        <div class="image-modal-container" onclick="event.stopPropagation()">
+            <!-- Top Controls Toolbar -->
+            <div class="modal-toolbar">
+                <div class="modal-toolbar-title">
+                    <i class="fa-solid fa-chart-line" style="color: #60a5fa; margin-right: 6px;"></i>
+                    <span id="image-modal-title">Sơ đồ phân tích InsurTech HD (300 DPI)</span>
+                </div>
+                <div class="modal-toolbar-actions">
+                    <button type="button" class="modal-tool-btn" onclick="zoomImage(-0.25)" title="Thu nhỏ (Zoom out) - Phím [-]">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </button>
+                    <span class="modal-zoom-badge" id="modal-zoom-val" title="Tỷ lệ thu phóng">100%</span>
+                    <button type="button" class="modal-tool-btn" onclick="zoomImage(0.25)" title="Phóng to (Zoom in) - Phím [+]">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </button>
+                    <button type="button" class="modal-tool-btn" onclick="resetImageZoom()" title="Vừa khít màn hình (Fit 100%)">
+                        <i class="fa-solid fa-rotate-right"></i> Fit
+                    </button>
+                    <button type="button" class="modal-tool-btn" id="modal-fullscreen-btn" onclick="toggleModalFullscreen()" title="Xem toàn màn hình (Fullscreen) - Phím [F]">
+                        <i class="fa-solid fa-expand" id="modal-fullscreen-icon"></i> Toàn màn hình
+                    </button>
+                    <a id="modal-download-btn" href="#" download class="modal-tool-btn" title="Tải ảnh gốc độ phân giải cao">
+                        <i class="fa-solid fa-download"></i> Tải ảnh HD
+                    </a>
+                    <button type="button" class="close-modal-btn" aria-label="Đóng phóng to" onclick="closeImageModal()" title="Đóng (ESC)">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Viewport with Pan & Mouse Wheel Zoom -->
+            <div class="image-viewport" id="image-viewport" onwheel="handleModalWheel(event)" onmousedown="startImageDrag(event)">
+                <img id="image-modal-img" src="" alt="Zoomed Chart">
+            </div>
+
+            <!-- Bottom Caption & Quick Instruction Hint -->
+            <div id="image-modal-caption" class="image-modal-caption"></div>
+        </div>
+    </div>
+
+    <!-- Script dependencies -->
+    <script src="clustered_data.js"></script>
+    <script src="app.js"></script>
+    <script src="gemini_chat.js"></script>
+</body>
+</html>
