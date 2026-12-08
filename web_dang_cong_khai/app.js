@@ -1163,16 +1163,16 @@ function getCustomerRiskExplanation(customer) {
 
     if (isVeryHigh) {
         summaryText = `Hồ sơ khách hàng có tổng điểm rủi ro thuộc nhóm cao nhất danh mục do kết hợp nhiều yếu tố rủi ro trọng yếu (mục đích kinh doanh/chở hàng, quãng đường lớn hoặc lịch sử tổn thất). Thuật toán K-Means & mô hình Định phí Actuarial xếp khách hàng vào <strong>Cụm 3 – Rủi ro Rất cao (Loss Ratio cụm 78,0%)</strong> để phản ánh đúng tổn thất kỳ vọng và bảo toàn tỷ lệ an toàn vốn của doanh nghiệp.`;
-        recommendation = `Theo đáp án Bài toán 1: tăng phí 25–35%, bắt buộc camera hành trình, áp mức miễn thường cao (khoảng 5.000.000 VNĐ/vụ theo giáo án) và cân nhắc định phí theo hành vi (UBI/PAYD).`;
+        recommendation = `Đề xuất giải pháp: (1) Tăng phí 25–35% để phí thu tương xứng với tổn thất thực tế; (2) Bắt buộc lắp camera hành trình và thiết bị giám sát hành trình (Telematics); (3) Áp mức khấu trừ khoảng 5.000.000 VNĐ/vụ để giảm rủi ro đạo đức; (4) Chuyển dần sang định phí theo hành vi lái (UBI/PAYD) và ưu tiên giám định trực tiếp với hồ sơ bồi thường lớn.`;
     } else if (isHigh) {
         summaryText = `Khách hàng có các chỉ số rủi ro vượt mức bình quân ngành (cường độ di chuyển đáng kể hoặc xe cũ, người lái mới). Mô hình xếp vào <strong>Cụm 2 – Rủi ro Trung bình cao (Loss Ratio cụm 24,8%)</strong>.`;
-        recommendation = `Theo đáp án Bài toán 1: giữ biểu phí chuẩn, khuyến khích lắp camera hành trình và duy trì mức khấu trừ tự nguyện 1.000.000 VNĐ.`;
+        recommendation = `Đề xuất giải pháp: (1) Giữ biểu phí chuẩn; (2) Khuyến khích lắp camera hành trình bằng ưu đãi giảm phí khi lắp; (3) Duy trì mức khấu trừ tự nguyện 1.000.000 VNĐ/vụ; (4) Nhắc lịch bảo dưỡng định kỳ để hạn chế tổn thất.`;
     } else if (isMed) {
         summaryText = `Hồ sơ rủi ro nằm trong phạm vi chuẩn mực trung bình ngành (xe gia đình/cá nhân, tần suất đi lại và lịch sử bồi thường ở mức vừa phải). Mô hình xếp vào <strong>Cụm 1 – Rủi ro Trung bình thấp (Loss Ratio cụm 13,4%)</strong>.`;
-        recommendation = `Theo đáp án Bài toán 1: cụm này đang bị thu phí cao so với tổn thất, có thể giảm 15–20% để giữ khách, kết hợp tư vấn gói mở rộng (ngập nước, mất cắp).`;
+        recommendation = `Đề xuất giải pháp: (1) Giảm phí 15–20% vì phí đang thu cao hơn nhiều so với tổn thất, tránh mất khách vào tay đối thủ; (2) Tặng voucher bảo dưỡng khi tái tục; (3) Tư vấn thêm gói mở rộng (ngập nước, mất cắp bộ phận).`;
     } else {
         summaryText = `Hồ sơ khách hàng đạt điểm an toàn tối ưu (kinh nghiệm lái xe tốt, xe gia đình đi ít km, không có lịch sử bồi thường). Thuật toán xếp vào <strong>Cụm 0 – Rủi ro Thấp (Loss Ratio cụm 23,8%)</strong>.`;
-        recommendation = `Theo giáo án Bài toán 1: duy trì biểu phí thấp, ưu đãi gia hạn hoặc gói combo, cấp thẻ thành viên VIP và duy trì quy trình giải quyết bồi thường nhanh (Fast-track Claims 15 phút).`;
+        recommendation = `Đề xuất giải pháp: (1) Duy trì biểu phí thấp; (2) Ưu đãi khi gia hạn hoặc mua gói combo; (3) Cấp thẻ thành viên VIP; (4) Giải quyết bồi thường nhanh (Fast-track Claims 15 phút).`;
     }
 
     return {
@@ -2164,7 +2164,7 @@ window.getChatbotAnswer = function(question) {
     if (lower.includes("k-means") || lower.includes("kmeans") || lower.includes("dbscan") || lower.includes("phân cụm") || lower.includes("phan cum") || lower.includes("rủi ro") || lower.includes("rui ro") || lower.includes("phí")) {
         return `<div style="line-height:1.7;">
 <h4 style="color:#1e3a8a;margin:0 0 8px 0;"><i class="fa-solid fa-chart-pie"></i> Phân Cụm & Định Phí Rủi Ro AutoInsure:</h4>
-<p style="margin-bottom:6px;">Mô hình K-Means (K = 4, Silhouette 0,205) phân chia 1.200 xe thành 4 cụm rủi ro, đánh số theo bồi thường trung bình tăng dần (khớp đáp án Bài toán 1):</p>
+<p style="margin-bottom:6px;">Mô hình K-Means (K = 4, Silhouette 0,205) phân chia 1.200 xe thành 4 cụm rủi ro, đánh số theo bồi thường trung bình tăng dần:</p>
 <ul style="padding-left:18px;margin:0;">
   <li>🟢 <strong>Cụm 0 – Rủi ro Thấp (277 xe):</strong> toàn bộ là xe máy, giá trị ≈ 32 triệu, ≈ 9.500 km/năm, phí ≈ 1,55 triệu, Loss Ratio 23,8% -> duy trì biểu phí thấp, ưu đãi gia hạn hoặc gói combo.</li>
   <li>🔵 <strong>Cụm 1 – Rủi ro Trung bình thấp (363 xe):</strong> ô tô cá nhân (Sedan, SUV), tài xế ≈ 32,5 tuổi, phí ≈ 14,3 triệu, Loss Ratio 13,4% -> đang thu quá cao, giảm 15–20% để giữ khách.</li>

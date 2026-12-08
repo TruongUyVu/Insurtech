@@ -100,7 +100,7 @@
         return `DANH MỤC (bộ dữ liệu thực hành Bài toán 1, ${d.length} xe; K-Means K=4, Silhouette 0,205; cụm đánh số theo bồi thường TB tăng dần):\n${lines.join("\n")}\n` +
                `- Tổng phí ${(sumPrem / 1000).toFixed(3)} tỷ đồng/năm; phí thuần kỳ vọng ${(sumPP / 1000).toFixed(3)} tỷ; tỷ lệ tổn thất ${(sumPP / sumPrem * 100).toFixed(2)}%.\n` +
                `- Loss Ratio theo cụm: Cụm 0 23,8%; Cụm 1 13,4%; Cụm 2 24,8%; Cụm 3 78,0% (gần ngưỡng báo động 80%).\n` +
-               `- Chính sách theo đáp án: Cụm 0 duy trì biểu phí thấp, ưu đãi gia hạn hoặc combo; Cụm 1 đang thu quá cao, giảm 15–20%; Cụm 2 giữ biểu phí chuẩn; Cụm 3 tăng 25–35%, bắt buộc camera, khấu trừ khoảng 5 triệu/vụ.\n` +
+               `- Đề xuất giải pháp theo cụm: Cụm 0 duy trì biểu phí thấp, ưu đãi gia hạn hoặc combo; Cụm 1 đang thu quá cao, giảm 15–20%; Cụm 2 giữ biểu phí chuẩn; Cụm 3 tăng 25–35%, bắt buộc camera, khấu trừ khoảng 5 triệu/vụ.\n` +
                `- DBSCAN trên PCA 2D (eps 0,5, min_samples 10) gắn cờ ${d.filter(c => c.outlier).length} hồ sơ ngoại lai (2,9%), phần lớn thuộc Cụm 3; đây là cờ đỏ để giám định, không phải kết luận gian lận.`;
     }
     let kbCache = null;
